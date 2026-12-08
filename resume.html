@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Johnson, Résumé</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <script>if (location.search.indexOf('preview') > -1) document.documentElement.classList.add('preview');</script>
+  <style>
+    /* Source of assets/resume/Daniel-Johnson-Resume.pdf. Rebuild with scripts/build-resume.ps1 */
+    @page { size: 8.5in 11in; margin: 0; }
+    :root { --ox: #4e1119; --ink: #1d1517; --ink-2: #5a4b4e; --gold: #b38b36; --gold-hi: #e9cf8c; --tint: #f6f2eb; --line: #e2d6c4; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #e7e1d7; color: var(--ink); font: 400 9.05pt/1.42 'Libre Franklin', Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    p, h1, h2, h3, ul { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .page { width: 8.5in; height: 11in; margin: .4in auto; background: #fff; display: grid; grid-template-columns: 5.3in 3.2in; grid-template-rows: auto 1fr; overflow: hidden; box-shadow: 0 14px 40px rgba(40, 20, 20, .2); }
+    html.preview body { background: #fff; }
+    html.preview .page { margin: 0; box-shadow: none; }
+    @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+
+    /* Letterhead */
+    header { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: .26in; padding: .4in .55in .34in; color: #f8f2e7; background: radial-gradient(120% 140% at 90% 0%, #6d1b27 0%, #4e1119 55%, #3a0c13 100%); border-bottom: 3pt solid var(--gold); }
+    .mono { flex: none; display: grid; place-items: center; width: .7in; height: .7in; border: 1.2pt solid var(--gold-hi); border-radius: 50%; font: 400 20pt/1 'Libre Caslon Display', Georgia, serif; color: var(--gold-hi); }
+    .mono::after { content: ""; }
+    .who { flex: 1; }
+    h1 { font: 400 33pt/1 'Libre Caslon Display', Georgia, serif; letter-spacing: -.02em; color: #fff; }
+    .title { margin-top: 6pt; font: italic 400 12pt/1.3 'Libre Caslon Text', Georgia, serif; color: var(--gold-hi); }
+    .contact { text-align: right; font-size: 9pt; line-height: 1.65; color: #eadbcc; }
+    .contact b { font-weight: 600; color: #fff; }
+
+    /* Columns */
+    main { padding: .3in .36in .3in .55in; display: flex; flex-direction: column; }
+    aside { padding: .3in .38in .3in .34in; background: var(--tint); display: flex; flex-direction: column; }
+    h2 { display: flex; align-items: center; gap: 8pt; margin: 0 0 6pt; font: 400 13.5pt/1.1 'Libre Caslon Display', Georgia, serif; color: var(--ox); }
+    h2::after { content: ""; flex: 1; height: .75pt; background: var(--gold); opacity: .8; }
+    section + section { margin-top: 13pt; }
+
+    .profile { color: #352a2d; }
+
+    .job { padding: 0 0 7pt; }
+    .job + .job { padding-top: 7pt; border-top: .6pt solid var(--line); }
+    .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+    h3 { font: 700 11pt/1.3 'Libre Caslon Text', Georgia, serif; }
+    .place { font-size: 8.6pt; color: var(--ink-2); white-space: nowrap; }
+    .role { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; margin-top: 1.5pt; }
+    .role span:first-child { font-weight: 600; color: var(--ox); }
+    .date { font-size: 8.6pt; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    ul { padding-left: 11pt; margin-top: 3pt; }
+    li { padding-left: 2pt; color: #352a2d; }
+    li + li { margin-top: 1pt; }
+    li::marker { color: var(--gold); }
+
+    /* Career at a glance: bars at true time scale, 2014.5 to 2027.0 */
+    .glance { margin-top: auto; padding-top: 10pt; }
+    .chart { display: grid; grid-template-columns: .9in 1fr; row-gap: 5pt; font-size: 7.6pt; }
+    .axis { position: relative; height: 12pt; color: var(--ink-2); }
+    .axis span { position: absolute; transform: translateX(-50%); }
+    .axis span::after { content: ""; position: absolute; left: 50%; top: 11pt; width: .6pt; height: 46pt; background: var(--line); }
+    .lane-l { align-self: center; font-weight: 600; color: var(--ink-2); }
+    .lane { position: relative; height: 15pt; }
+    .bar { position: absolute; z-index: 1; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 1.5pt; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; }
+    .notes { position: relative; height: 10pt; color: var(--ink-2); }
+    .notes span { position: absolute; white-space: nowrap; }
+
+    /* Sidebar */
+    .edu + .edu { margin-top: 7pt; }
+    .edu h3 { font-size: 9.6pt; white-space: nowrap; }
+    .edu .deg { font-weight: 600; color: var(--ox); }
+    .edu .yrs { font-size: 8.6pt; color: var(--ink-2); }
+    .list { list-style: none; padding: 0; margin: 0; }
+    .list li { position: relative; padding: 2.4pt 0 2.4pt 12pt; border-bottom: .6pt solid var(--line); }
+    .list li:last-child { border-bottom: 0; }
+    .list li::before { content: ""; position: absolute; left: 0; top: 7.4pt; width: 4.5pt; height: 4.5pt; transform: rotate(45deg); background: var(--gold); }
+    .list li + li { margin-top: 0; }
+    .early + .early { margin-top: 7pt; }
+    .early p:first-child { font-weight: 600; }
+    .early p + p { font-size: 8.6pt; color: var(--ink-2); }
+    .seal { margin-top: auto; padding-top: 14pt; display: flex; align-items: center; gap: 9pt; font: italic 400 9pt/1.4 'Libre Caslon Text', Georgia, serif; color: var(--ink-2); }
+    .seal svg { flex: none; width: .5in; height: .5in; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="mono">DJ</div>
+      <div class="who">
+        <h1>Daniel Johnson</h1>
+        <p class="title">Associate Attorney</p>
+      </div>
+      <div class="contact">
+        <p><b>Houston, Texas</b></p>
+        <p><a href="mailto:danieljohnson0929@gmail.com">danieljohnson0929@gmail.com</a></p>
+        <p><a href="tel:+13527495509">+1 (352) 749-5509</a></p>
+        <p><a href="https://www.linkedin.com/in/daniel-johnson-a6434972">linkedin.com/in/daniel-johnson-a6434972</a></p>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Profile</h2>
+        <p class="profile">Associate attorney in Houston with more than a decade in legal settings: seven years reviewing and preparing legal documents at two Houston firms, then in-house training at an energy company and public defense work while earning a J.D. from the University of Houston Law Center in 2025.</p>
+      </section>
+
+      <section>
+        <h2>Legal Experience</h2>
+        <div class="job">
+          <div class="job-top"><h3>Polunsky Beitel Green, LLP</h3><span class="place">Houston, Texas</span></div>
+          <div class="role"><span>Associate Attorney</span><span class="date">June 2026 – Present</span></div>
+          <ul>
+            <li>Advise clients on real estate finance and lending matters.</li>
+            <li>Draft and review loan, closing and other transaction documents.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top"><h3>CVR Energy, Inc.</h3><span class="place">Sugar Land, Texas</span></div>
+          <div class="role"><span>Law Clerk</span><span class="date">2025 – January 2026</span></div>
+          <div class="role"><span>Legal Intern</span><span class="date">June 2024 – 2025</span></div>
+          <ul>
+            <li>Supported in-house counsel with legal research, memoranda and contract review across commercial and regulatory matters.</li>
+            <li>Advanced from legal intern to law clerk after one year with the legal department.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top"><h3>Neighborhood Defender Service</h3><span class="place">Houston, Texas</span></div>
+          <div class="role"><span>Legal Intern</span><span class="date">May 2023 – August 2023</span></div>
+          <ul>
+            <li>Assisted public defenders with client interviews, legal research and drafting in criminal cases.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top"><h3>Polunsky Beitel Green, LLP</h3></div>
+          <div class="role"><span>Document Preparation Specialist</span><span class="date">October 2020 – August 2022</span></div>
+          <ul>
+            <li>Prepared and checked loan and closing documents for residential lending transactions.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-top"><h3>Gregg &amp; Valby, LLP</h3><span class="place">Houston, Texas</span></div>
+          <div class="role"><span>Review Specialist</span><span class="date">January 2018 – October 2020</span></div>
+          <div class="role"><span>Review Specialist</span><span class="date">June 2015 – December 2017</span></div>
+          <ul>
+            <li>Reviewed legal documents for accuracy, completeness and compliance over five years with the firm.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="glance">
+        <h2>Career at a Glance</h2>
+        <div class="chart">
+          <span></span>
+          <div class="axis"><span style="left:12%">2016</span><span style="left:28%">2018</span><span style="left:44%">2020</span><span style="left:60%">2022</span><span style="left:76%">2024</span><span style="left:92%">2026</span></div>
+          <span class="lane-l">Education</span>
+          <div class="lane">
+            <span class="bar" style="left:.64%;width:26.72%;background:#8a4520">UT Austin, B.S.</span>
+            <span class="bar" style="left:64.64%;width:22.4%;background:#221c1d">UH Law, J.D.</span>
+          </div>
+          <span class="lane-l">Legal work</span>
+          <div class="lane">
+            <span class="bar" style="left:7.36%;width:42.4%;background:#b89b69;color:#2b1d0c">Gregg &amp; Valby</span>
+            <span class="bar" style="left:50%;width:14.96%;background:#7d1f2c">PBG</span>
+            <span class="bar" style="left:70.64%;width:2.4%;background:#24463a"></span>
+            <span class="bar" style="left:79.36%;width:12.96%;background:#5b3a22">CVR</span>
+            <span class="bar" style="left:95.36%;width:4.08%;background:#7d1f2c;box-shadow:0 0 0 1pt var(--gold)"></span>
+          </div>
+          <span></span>
+          <div class="notes"><span style="left:71.84%;transform:translateX(-50%)">NDS</span><span style="right:0">Attorney, PBG</span></div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>Education</h2>
+        <div class="edu">
+          <h3>University of Houston Law Center</h3>
+          <p class="deg">Juris Doctor (J.D.)</p>
+          <p class="yrs">August 2022 – May 2025</p>
+        </div>
+        <div class="edu">
+          <h3>The University of Texas at Austin</h3>
+          <p class="deg">Bachelor of Science (B.S.)</p>
+          <p class="yrs">August 2014 – December 2017</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Practice Experience</h2>
+        <ul class="list">
+          <li>Real estate finance and lending</li>
+          <li>Corporate and in-house legal work</li>
+          <li>Criminal defense</li>
+          <li>Document review and research</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul class="list">
+          <li>Legal research and writing</li>
+          <li>Legal memoranda</li>
+          <li>Contract review</li>
+          <li>Loan and closing documents</li>
+          <li>Document quality control</li>
+          <li>Client interviewing</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Film and Television</h2>
+        <div class="early">
+          <p>Di Bonaventura Pictures</p>
+          <p>Intern, Los Angeles, Aug – Dec 2016</p>
+        </div>
+        <div class="early">
+          <p>Carmen Cuba Casting</p>
+          <p>Intern, Los Angeles, Aug – Dec 2016</p>
+        </div>
+      </section>
+
+      <div class="seal">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="f" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".45" stop-color="#d2ab55"/><stop offset=".72" stop-color="#a98431"/><stop offset="1" stop-color="#e3c47c"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="url(#f)" stroke-width="11" stroke-dasharray="0.1 8.6" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="50" fill="url(#f)"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#7d5f1d" stroke-width="1.2"/>
+          <g fill="none" stroke="#5e4614" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M60 34v50M46 84h28M38 46h44"/><path d="M44 46l-9 20a9 9 0 0 0 18 0l-9-20zM76 46l-9 20a9 9 0 0 0 18 0l-9-20z"/></g>
+        </svg>
+        <span>Daniel Johnson<br>Houston, Texas</span>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
